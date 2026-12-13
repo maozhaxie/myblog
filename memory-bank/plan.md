@@ -86,4 +86,13 @@ myblog/
 - 更新时先备份数据库，再执行迁移、构建和重启。日常定时生成 SQLite 数据库快照，实际做一次恢复演练。
 - 在 `README.md` 记录安装、环境变量、迁移、初始化、开发、生产启动、备份和恢复步骤。
 
+### 腾讯云部署进度
+
+- 生产构建已在上海轻量应用服务器上运行。`smart-blog.service` 已设为开机启动，Next.js 监听 `127.0.0.1:3101`，SQLite 数据库存放在 `/var/lib/smart-blog/blog.sqlite`。
+- 已通过服务器本机请求验证首页、关于页和登录页能正常访问。未登录访问管理后台时会跳转到登录页。线上管理员账号待初始化。
+- 旧 IPv4 临时预览已停止。服务器的 TCP `18081` 已无进程监听，腾讯云中用于此次预览的单 IP 放行规则仍在。现有站点继续使用原公网 IPv4。
+- 公网入口计划采用 Netlify 分配的 `*.netlify.app` 地址。首页、文章页和 `/admin` 共用该域名，保留腾讯云上的 Next.js 和 SQLite。Netlify 通过 HTTPS 转发请求，服务器按签名、站点 ID、生产环境和过期时间验证来源，再将请求交给博客应用。
+- 腾讯云现有公网 IPv4 的 Let's Encrypt 证书已通过系统信任链和 IP 地址校验。隔离试验确认当前版本的 Caddy 可以无停机重载，接入博客时继续验证现有站点和博客路径各自的响应。`deploy/netlify/` 包含 Netlify 转发配置，`scripts/netlify-proxy-auth.mjs` 是仅监听服务器本机的验签服务，已通过本地检查。
+- Netlify 项目 `maozhaxie-myblog` 使用 `maozhaxie-myblog.netlify.app`。腾讯云端已开通签名回源，验证了首页、关于页、登录页和后台跳转，未经签名的源站请求返回 401。Netlify 连接 GitHub 仓库的 `main`，构建基目录设为 `deploy/netlify`，发布该目录下的 `public` 和签名转发配置。公开前验证实际域名访问。
+
 技术文档见 [Next.js 部署](https://nextjs.org/docs/app/getting-started/deploying) · [Drizzle 与 SQLite](https://orm.drizzle.team/docs/sqlite/get-started-sqlite) · [Caddy HTTPS](https://caddyserver.com/docs/automatic-https) · [SQLite 在线备份](https://www.sqlite.org/backup.html)

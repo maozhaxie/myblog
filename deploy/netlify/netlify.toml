@@ -1,0 +1,10 @@
+[build]
+  command = "true"
+  publish = "public"
+
+[[redirects]]
+  from = "/*"
+  to = "https://43.143.44.211/__smart-blog-origin/:splat"
+  status = 200
+  force = true
+  signed = "NETLIFY_PROXY_SECRET"
