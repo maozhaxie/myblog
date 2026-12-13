@@ -1,0 +1,43 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  margin-block-start: 1.15rem;
+}
+
+.pagination :where(.pagination__step, .pagination__number) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.35rem;
+  min-block-size: 2.4rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--content-line, var(--line));
+  border-radius: 0.3rem;
+  text-decoration: none;
+}
+
+.pagination a:hover {
+  border-color: var(--content-accent, var(--accent));
+  color: var(--content-accent, var(--accent));
+}
+
+.pagination__numbers { display: flex; align-items: center; gap: 0.35rem; }
+.pagination__gap { padding-inline: 0.2rem; }
+.pagination__number.is-current {
+  color: white;
+  background: var(--content-accent, var(--accent));
+  border-color: var(--content-accent, var(--accent));
+  font-weight: 650;
+}
+.pagination__step.is-disabled { opacity: 0.48; }
+.pagination__summary { display: none; }
+
+@media (max-width: 560px) {
+  .pagination { justify-content: space-between; }
+  .pagination__numbers { display: none; }
+  .pagination .pagination__step { min-block-size: 2.75rem; }
+  .pagination__summary { display: inline; color: var(--content-muted, var(--muted)); }
+}
